@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Scanned Journal | Tour Documentation</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+
+<nav>
+    <ul class="nav-left">
+        <li><a href="intro.html">Home</a></li>
+        <li><a href="cebu.html">Cebu</a></li>
+        <li><a href="bohol.html">Bohol</a></li>
+        <li><a href="journal.html" class="active">Journal</a></li>
+        <li><a href="reflection.html">Reflection</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <ul class="nav-right">
+        <li><a href="index.html" class="exit-btn">Exit</a></li>
+    </ul>
+</nav>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox-modal">
+    <span class="lightbox-close">&times;</span>
+    <div class="lightbox-nav">
+        <span class="lightbox-prev">&#10094;</span>
+        <span class="lightbox-next">&#10095;</span>
+    </div>
+    <img class="lightbox-content" id="lightbox-img">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<section class="page">
+    <div class="content-wrapper">
+        <h1>Scanned Printed Journal</h1>
+        <p class="page-subtitle" style="text-align: center; margin-bottom: 30px;">Physical copies of the tour documentation</p>
+
+        <div class="journal-gallery">
+            <div class="image-grid">
+                <div class="grid-item">
+                    <img src="images/journal/journalpage1.jpg" alt="Journal Page 1">
+                    <div class="image-caption">Page 1</div>
+                </div>
+                <div class="grid-item">
+                    <img src="images/journal/journalpage4.jpg" alt="Journal Page 2">
+                    <div class="image-caption">Page 2</div>
+                </div>
+                <div class="grid-item">
+                    <img src="images/journal/journalpage5.jpg" alt="Journal Page 3">
+                    <div class="image-caption">Page 3</div>
+                </div>
+                <div class="grid-item">
+                    <img src="images/journal/journalpage6.jpg" alt="Journal Page 4">
+                    <div class="image-caption">Page 4</div>
+                </div>
+                <div class="grid-item">
+                    <img src="images/journal/journalpage7.jpg" alt="Journal Page 5">
+                    <div class="image-caption">Page 5</div>
+                </div>
+                <div class="grid-item">
+                    <img src="images/journal/journalpage8.jpg" alt="Journal Page 6">
+                    <div class="image-caption">Page 6</div>
+                </div>
+                <div class="grid-item">
+                    <img src="images/journal/journalpage9.jpg" alt="Journal Page 7">
+                    <div class="image-caption">Page 7</div>
+                </div>
+                <!-- Hidden certificate image (will be opened via the button) -->
+                <div class="grid-item" style="display:none;">
+                    <img src="images/journal/certificate.jpg" alt="Certificate" id="certificate-image">
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top: 20px;">
+            <button id="show-cert" class="btn">Show Certificate</button>
+        </div>
+    </div>
+</section>
+
+<script src="script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const btn = document.getElementById('show-cert');
+    const cert = document.getElementById('certificate-image');
+    if (btn && cert) {
+        btn.addEventListener('click', function() {
+            // Programmatically trigger the image click to open the existing lightbox
+            cert.click();
+        });
+    }
+});
+</script>
+</body>
+</html>
